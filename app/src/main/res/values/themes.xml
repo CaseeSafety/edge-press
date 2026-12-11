@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.EdgePress" parent="android:Theme.Material.Light" />
+
+    <!-- Window theme for the volume HUD dialog window: transparent, no dim, no animation, no chrome -->
+    <style name="Theme.EdgePress.Hud" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowIsFloating">false</item>
+        <!-- The window background carries the blur outline (a pill). It must only shape the blur, never clip the
+             content: with clipping on, the pill's ends and its pushed / stretched parts were trimmed to it. -->
+        <item name="android:windowClipToOutline">false</item>
+        <item name="android:windowCloseOnTouchOutside">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">false</item>
+    </style>
+</resources>
