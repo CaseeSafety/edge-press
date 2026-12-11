@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name">EdgePress</string>
-    <string name="a11y_description">Detects volume key presses and assistant window changes so EdgePress can animate an edge press effect. It never consumes or records key input.</string>
-</resources>
