@@ -3,8 +3,8 @@
 Inward press-in edge effect for hardware buttons, drawn on a pass-through overlay.
 
 ## Setup
-1. Open in Android Studio (it will generate the Gradle wrapper), build, install.
-2. Tap **Grant Display Over Other Apps**, then **Open Accessibility settings** and enable EdgePress.
+1. download apk
+2. Tap **Grant Display Over Other Apps**, then **Open Accessibility settings** and enable EdgePress. It will say restricted settings so make sure to enable restricted settings for app
 3. Tap **Start overlay service**.
 4. Pick LEFT/RIGHT and drag each slider until the preview marker lines up with the matching physical button.
 
@@ -13,18 +13,9 @@ Inward press-in edge effect for hardware buttons, drawn on a pass-through overla
 - **Power / assistant**: Android does not deliver KEYCODE_POWER to third-party apps. EdgePress watches for the assistant window instead (`typeWindowStateChanged`, plus `typeWindowsChanged` to detect it closing). The dent appears when the assistant window shows up (a few hundred ms after the hold registers, not at the instant of the press) and releases when it goes away.
 
 ## Any assistant works
-Power-hold opens whatever is set as the default digital assistant (Settings > Apps > Default apps > Digital assistant app). Add that app's package name in the **Assistant package names** box.
+Power-hold opens whatever is set as the default digital assistant (you have to choose the app in edgepress)
 
-## Finding your assistant's package/class
-```
-adb logcat -s EdgePressA11y
-```
-Hold power, then read the `WINDOW_STATE pkg=... class=...` and `WINDOWS:` lines. Put the `pkg` value into the app's package list. Set `LOG_EVENTS = false` in `EdgeAccessibilityService.kt` when done.
 
-Gotchas:
-- If the assistant is the Google app, the same package also fires when you open the Google app normally, so the dent will show then too.
-- Package defaults in `Prefs.kt` are guesses; verify them on your device.
-- `canRetrieveWindowContent` is only used to list windows for close detection. If you drop `typeWindowsChanged` and the flag, closing is detected only when another app's window takes over.
 
 ## Overlay z-order
 `TYPE_APPLICATION_OVERLAY` draws above normal apps and typically above assistant sheets, but sits below the status bar, keyguard and some system dialogs, and OEMs differ. If the dent is hidden behind your assistant, that is the cause; check with the logcat window dump.
